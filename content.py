@@ -1,0 +1,108 @@
+"""All public portfolio content. Edit here, then run: python build.py"""
+
+SITE = "https://ultraramy.github.io"
+NAME = "Ramy Ardya"
+HEADLINE = "Offensive Security & Vulnerability Research"
+INTRO = ("I help organizations identify and address security vulnerabilities, combining technical "
+         "expertise with an understanding of business risk and impact.")
+
+EMAIL = "mailto:ramyardya@gmail.com"
+PROFILES = [
+    ("HackerOne", "https://hackerone.com/ultramyofficial?type=user"),
+    ("GitHub", "https://github.com/UltraRamy"),
+    ("LinkedIn", "https://www.linkedin.com/in/ultramygamer/"),
+]
+
+# Ordered by severity.
+FINDINGS = [
+    {
+        "name": "Vercel",
+        "type": "Remote Code Execution (RCE)",
+        "severity": "Critical",
+        "cvss": None,
+        "bounty": "$$$$",
+        "date": ("2026-08", "August 2026"),
+        "project": None,
+        "disclosure": "Private report",
+        "links": [("HackerOne activity", "https://hackerone.com/ultramyofficial/hacktivity?type=user")],
+    },
+    {
+        "name": "CVE-2026-128040",
+        "type": "Stored Cross-Site Scripting (XSS)",
+        "severity": "High",
+        "cvss": "CVSS v4.0: 8.4",
+        "bounty": None,
+        "date": None,
+        "project": "OpenMage (magento-lts)",
+        "disclosure": "Public disclosure",
+        "links": [
+            ("CVE record", "https://www.cve.org/CVERecord?id=CVE-2026-128040"),
+            ("Security Advisory", "https://github.com/OpenMage/magento-lts/security/advisories/GHSA-m858-x59w-rmp5"),
+            ("OSV record", "https://osv.dev/vulnerability/CVE-2026-128040"),
+        ],
+    },
+]
+
+JOBS = [
+    {
+        "company": "ITSEC Asia",
+        "logo": "itsec.png",
+        "role": "Penetration Testing Intern",
+        "start": ("2026-02", "February 2026"),
+        "end": None,  # None renders as "Present"
+        "duration": None,
+        "summary": ("Conducted penetration testing retests for multiple banking institutions in Indonesia, "
+                    "validating vulnerability remediation across web applications and Active Directory environments."),
+        "projects": [],
+    },
+    {
+        "company": "Aurora Solusi Perdana",
+        "logo": "aurora.png",
+        "role": "IT Consultant",
+        "start": ("2025-07", "July 2025"),
+        "end": ("2025-12", "December 2025"),
+        "duration": "6 months",
+        "summary": ("Contributed to the development and delivery of enterprise technology solutions across "
+                    "government and pharmaceutical sectors."),
+        "projects": [
+            ("BAPPENAS", "Document Management System"),
+            ("CKD Otto Pharmaceuticals", "IoT Monitoring Dashboard"),
+        ],
+    },
+]
+
+LEADERSHIP_ORG = "RISTEK — Network Security & Operating Systems (NetSOS)"
+LEADERSHIP = [
+    ("Lead", ("2025-03", "March 2025"), ("2026-02", "February 2026")),
+    ("Member", ("2024-03", "March 2024"), ("2025-02", "February 2025")),
+]
+
+BACKGROUND = [
+    "My background spans offensive security, enterprise technology, and finance. Alongside vulnerability "
+    "research and penetration testing, I have developed competencies in financial analysis and financial "
+    "technology.",
+    "I approach security with consideration for both the technical findings and their implications for "
+    "the organization.",
+]
+
+EDUCATION = {
+    "school": "Universitas Indonesia",
+    "faculty": "Faculty of Computer Science",
+    "degree": "Bachelor of Computer Science",
+    "start": ("2023-07", "July 2023"),
+    "end": ("2026-12", "December 2026"),
+    "note": "Cum Laude · 3.5 years",
+}
+
+CERTIFICATIONS = [
+    ("CompTIA Security+", "CompTIA", "Cybersecurity",
+     "https://www.credly.com/badges/4180c8bc-4bd3-423b-a348-d7019dd55d61/public_url"),
+    ("Financial Modeling & Valuation Analyst (FMVA)", "Corporate Finance Institute",
+     "Financial analysis and valuation",
+     "https://credentials.corporatefinanceinstitute.com/2e871494-f234-4c54-9705-b20a07c5848f"),
+    ("FinTech Industry Professional (FTIP)", "Corporate Finance Institute", "Financial technology",
+     "https://credentials.corporatefinanceinstitute.com/2d582c5e-a559-4126-b79e-f26590355982"),
+]
+
+LANGUAGES = [("Indonesian", "Native"), ("English", "TOEFL iBT 105/120")]
+OUTSIDE = "Mobile Legends: Mythic Immortal, former Global Balmond."

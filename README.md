@@ -25,6 +25,6 @@ Commit and push to publish.
 2. Verify with the HTML file method: put the file Google gives you in `docs/` and push.
 3. Submit `sitemap.xml`, then use URL Inspection to request indexing for the main pages.
 
-## Adding a CVE write-up
+## Research article
 
-There is no article route yet. Add one only when the approved text exists, and add it to the sitemap routes in `build.py`.
+The CVE-2026-128040 article lives in `article.py`. Publish further articles only with approved text.

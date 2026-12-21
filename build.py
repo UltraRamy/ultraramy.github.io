@@ -3,6 +3,7 @@ import json
 from html import escape
 from pathlib import Path
 
+import article as art
 import content as c
 
 OUT = Path(__file__).parent / "docs"
@@ -26,14 +27,14 @@ def profile_links():
     return '<ul class="links">' + "".join(f"<li>{a(*p)}</li>" for p in items) + "</ul>"
 
 
-def page(route, title, description, body, extra_head="", current="", indexable=True):
+def page(route, title, description, body, extra_head="", current="", indexable=True, og_type="website"):
     nav = "".join(
         f'<li><a href="{href}"{" aria-current=" + chr(34) + "page" + chr(34) if href == current else ""}>{label}</a></li>'
         for label, href in [("Findings", "/findings/"), ("Experience", "/experience/"), ("About", "/about/")]
     )
     url = c.SITE + route
     seo = f"""<link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{c.NAME}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}">
@@ -76,6 +77,13 @@ def severity(f):
     return f'<p class="sev sev-{f["severity"].lower()}"><span class="vh">Severity: </span>{f["severity"]}{cvss}</p>'
 
 
+def research(f):
+    if not f.get("article"):
+        return ""
+    return (f'<p><a class="research" href="{f["article"]}" '
+            f'aria-label="Read research: {f["name"]}">Read research</a></p>')
+
+
 def home():
     rows = ""
     for f in c.FINDINGS:
@@ -84,7 +92,7 @@ def home():
 {severity(f)}
 <div><h3>{f["name"]}{" (OpenMage)" if f["project"] else ""}</h3>
 <p>{f["type"]}</p>
-<p class="meta"><span>{f["disclosure"]}</span>{bounty}</p></div>
+<p class="meta"><span>{f["disclosure"]}</span>{bounty}</p>{research(f)}</div>
 </li>"""
     jobs = "".join(
         f"""<li class="row"><p class="meta">{when(j["start"])} — {when(j["end"]) if j["end"] else "Present"}</p>
@@ -128,7 +136,7 @@ def findings():
 {severity(f)}
 <article><h2>{f["name"]}</h2>
 <dl>{dl}</dl>
-<ul class="links">{links}</ul></article>
+{research(f)}<ul class="links">{links}</ul></article>
 </li>"""
     body = f"""<h1>Notable Findings</h1>
 <p class="lede">Selected findings from independent vulnerability research and responsible disclosure.</p>
@@ -180,6 +188,11 @@ def about():
         for name, issuer, area, url in c.CERTIFICATIONS
     )
     langs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in c.LANGUAGES)
+    in_progress = "".join(
+        f'<h3 class="pending">In Progress</h3><p><strong>{name}</strong></p>'
+        f'<p>{issuer} · Target completion: {when(target)}</p><p class="meta">Status: In progress</p>'
+        for name, issuer, target in c.IN_PROGRESS
+    )
     background = "".join(f"<p>{p}</p>" for p in c.BACKGROUND)
     body = f"""<h1>About</h1>
 <section><h2>Background</h2>{background}</section>
@@ -189,7 +202,8 @@ def about():
 <p class="meta">{when(e["start"])} — {when(e["end"])}</p>
 <p>{e["note"]}</p>
 </section>
-<section><h2>Professional Certifications</h2><ul class="rows">{certs}</ul></section>
+<section><h2>Professional Certifications</h2><ul class="rows">{certs}</ul>
+{in_progress}</section>
 <section><h2>Languages</h2>
 <table><thead><tr><th scope="col">Language</th><th scope="col">Proficiency</th></tr></thead><tbody>{langs}</tbody></table>
 </section>
@@ -213,6 +227,33 @@ def about():
                 "financial analysis and financial technology.", body, extra_head=ld, current="/about/")
 
 
+def article():
+    facts = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in art.FACTS)
+    body = f"""<article class="post">
+<nav class="crumb" aria-label="Breadcrumb">{a("← Notable Findings", "/findings/")}</nav>
+<h1>{art.TITLE}</h1>
+<p class="lede">{art.SUBTITLE}</p>
+<p class="meta">{c.NAME} · Vulnerability Research · Patch Review · {when(art.PUBLISHED)}</p>
+<table class="facts"><tbody>{facts}</tbody></table>
+{art.BODY}
+<p class="back">{a("← Back to Notable Findings", "/findings/")}</p>
+</article>"""
+    url = c.SITE + art.ROUTE
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": art.TITLE,
+        "description": art.DESCRIPTION,
+        "datePublished": art.PUBLISHED[0],
+        "author": {"@type": "Person", "name": c.NAME, "url": c.SITE + "/about/"},
+        "mainEntityOfPage": url,
+        "url": url,
+        "image": c.SITE + "/assets/social.png",
+    }
+    ld = f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+    return page(art.ROUTE, f"{art.TITLE} — {c.NAME}", art.DESCRIPTION, body, extra_head=ld, og_type="article")
+
+
 def not_found():
     body = f'<h1>Page not found</h1><p>{a("Return to the home page", "/")}</p>'
     return page("/404.html", f"Page not found — {c.NAME}", "Page not found.", body, indexable=False)
@@ -224,9 +265,10 @@ def main():
         "findings/index.html": findings(),
         "experience/index.html": experience(),
         "about/index.html": about(),
+        "findings/cve-2026-128040/index.html": article(),
         "404.html": not_found(),
     }
-    routes = ["/", "/findings/", "/experience/", "/about/"]
+    routes = ["/", "/findings/", art.ROUTE, "/experience/", "/about/"]
     urls = "".join(f"  <url><loc>{c.SITE}{r}</loc></url>\n" for r in routes)
     pages["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')

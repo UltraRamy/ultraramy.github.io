@@ -35,6 +35,7 @@ FINDINGS = [
         "date": None,
         "project": "OpenMage (magento-lts)",
         "disclosure": "Public disclosure",
+        "article": "/findings/cve-2026-128040/",
         "links": [
             ("CVE record", "https://www.cve.org/CVERecord?id=CVE-2026-128040"),
             ("Security Advisory", "https://github.com/OpenMage/magento-lts/security/advisories/GHSA-m858-x59w-rmp5"),
@@ -78,11 +79,10 @@ LEADERSHIP = [
 ]
 
 BACKGROUND = [
-    "My background spans offensive security, enterprise technology, and finance. Alongside vulnerability "
-    "research and penetration testing, I have developed competencies in financial analysis and financial "
-    "technology.",
-    "I approach security with consideration for both the technical findings and their implications for "
-    "the organization.",
+    "My background spans offensive security, enterprise technology, and finance. My experience in penetration "
+    "testing and IT consulting is complemented by qualifications in financial analysis and financial technology.",
+    "I approach security findings in the context of the affected business process, the potential operational "
+    "and financial impact, and the practical priorities for remediation.",
 ]
 
 EDUCATION = {
@@ -103,6 +103,9 @@ CERTIFICATIONS = [
     ("FinTech Industry Professional (FTIP)", "Corporate Finance Institute", "Financial technology",
      "https://credentials.corporatefinanceinstitute.com/2d582c5e-a559-4126-b79e-f26590355982"),
 ]
+
+# Not yet earned. Move to CERTIFICATIONS only once the result is confirmed.
+IN_PROGRESS = [("Offensive Security Certified Professional (OSCP)", "OffSec", ("2027-03", "March 2027"))]
 
 LANGUAGES = [("Indonesian", "Native"), ("English", "TOEFL iBT 105/120")]
 OUTSIDE = "Mobile Legends: Mythic Immortal, former Global Balmond."

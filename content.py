@@ -44,16 +44,52 @@ FINDINGS = [
     },
 ]
 
+# Ongoing roles first, then completed roles, newest first.
 JOBS = [
+    {
+        "company": "HackerOne",
+        "logo": "hackerone.png",
+        "role": "Independent Security Researcher · Freelance",
+        "start": ("2026-07", "July 2026"),
+        "end": None,  # None renders as "Present"
+        "duration": None,
+        "summary": [
+            "Conduct independent vulnerability research through responsible disclosure and bug bounty programs "
+            "as a verified HackerOne researcher, identifying, validating, and reporting security vulnerabilities.",
+        ],
+        "link": ("HackerOne profile", "https://hackerone.com/ultramyofficial?type=user"),
+        "projects": [],
+    },
     {
         "company": "ITSEC Asia",
         "logo": "itsec.png",
-        "role": "Penetration Testing Intern",
+        "role": "Penetration Testing Intern — Infrastructure Division",
         "start": ("2026-02", "February 2026"),
-        "end": None,  # None renders as "Present"
+        "end": None,
         "duration": None,
-        "summary": ("Conducted penetration testing retests for multiple banking institutions in Indonesia, "
-                    "validating vulnerability remediation across web applications and Active Directory environments."),
+        "summary": [
+            "Conducted infrastructure penetration testing retests for multiple banking institutions in "
+            "Indonesia, covering identity and domain infrastructure, operating systems, network services, "
+            "internal applications, databases, and virtualization environments.",
+            "Responsibilities included security configuration assessment, vulnerability remediation "
+            "validation, and contextual risk evaluation based on exploitability and network exposure.",
+        ],
+        "link": None,
+        "projects": [],
+    },
+    {
+        "company": "Shipd",
+        "logo": "shipd.png",
+        "role": "AI Security Research Contributor · Freelance",
+        "start": ("2026-04", "April 2026"),
+        "end": ("2026-06", "June 2026"),
+        "duration": "3 months",
+        "summary": [
+            "Contributed to Project Cipher as an invited freelance researcher, developing cybersecurity "
+            "challenges and controlled vulnerability scenarios designed to evaluate the offensive security "
+            "capabilities of AI agents.",
+        ],
+        "link": ("Shipd website", "https://shipd.ai/"),
         "projects": [],
     },
     {
@@ -63,11 +99,28 @@ JOBS = [
         "start": ("2025-07", "July 2025"),
         "end": ("2025-12", "December 2025"),
         "duration": "6 months",
-        "summary": ("Contributed to the development and delivery of enterprise technology solutions across "
-                    "government and pharmaceutical sectors."),
+        "summary": [
+            "Contributed to the development and delivery of enterprise technology solutions across "
+            "government and pharmaceutical sectors.",
+        ],
+        "link": None,
         "projects": [
-            ("BAPPENAS", "Document Management System"),
-            ("CKD Otto Pharmaceuticals", "IoT Monitoring Dashboard"),
+            {
+                "name": "BAPPENAS — Drive Management System",
+                "challenge": "The existing enterprise storage system lacked granular storage management "
+                             "across organizational roles and divisions.",
+                "solution": "Developed an administrative dashboard for role-based upload and storage quotas, "
+                            "enforcing limits without deleting existing files. Presented the solution and "
+                            "User Acceptance Testing (UAT) results to client stakeholders.",
+            },
+            {
+                "name": "CKD Otto Pharmaceuticals — IoT Monitoring Dashboard",
+                "challenge": "Industrial equipment lacked a dedicated monitoring dashboard and experienced "
+                             "intermittent data transmission failures.",
+                "solution": "Developed a centralized monitoring dashboard that collected and processed machine "
+                            "data through encrypted local network communication, with automated notifications "
+                            "for data transmission failures.",
+            },
         ],
     },
 ]

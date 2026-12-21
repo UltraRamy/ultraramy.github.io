@@ -156,16 +156,22 @@ def experience():
     for j in c.JOBS:
         end = when(j["end"]) if j["end"] else "Present"
         duration = f' · {j["duration"]}' if j["duration"] else ""
-        projects = ""
-        if j["projects"]:
-            trs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in j["projects"])
-            projects = (f'<h3>Selected Projects</h3><table><thead><tr><th scope="col">Client</th>'
-                        f'<th scope="col">Project</th></tr></thead><tbody>{trs}</tbody></table>')
+        summary = "".join(f"<p>{t}</p>" for t in j["summary"])
+        link = f'<p>{a(*j["link"])}</p>' if j["link"] else ""
+        projects = "".join(
+            f'<div class="project"><h4>{x["name"]}</h4>'
+            f'<p><strong>Challenge:</strong> {x["challenge"]}</p>'
+            f'<p><strong>Solution:</strong> {x["solution"]}</p></div>'
+            for x in j["projects"]
+        )
+        if projects:
+            projects = "<h3>Selected Projects</h3>" + projects
         jobs += f"""<article class="entry">
 <div class="org">{logo(j["logo"])}<h2>{j["company"]}</h2></div>
 <p class="role">{j["role"]}</p>
 <p class="meta">{when(j["start"])} — {end}{duration}</p>
-<p>{j["summary"]}</p>
+{summary}
+{link}
 {projects}
 </article>"""
     roles = "".join(

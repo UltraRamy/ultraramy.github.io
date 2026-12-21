@@ -84,13 +84,17 @@ def research(f):
             f'aria-label="Read research: {f["name"]}">Read research</a></p>')
 
 
+def title(f):
+    return f'<a href="{f["article"]}">{f["name"]}</a>' if f.get("article") else f["name"]
+
+
 def home():
     rows = ""
     for f in c.FINDINGS:
         bounty = f'<span>Bounty: {f["bounty"]}</span>' if f["bounty"] else ""
         rows += f"""<li class="row">
 {severity(f)}
-<div><h3>{f["name"]}{" (OpenMage)" if f["project"] else ""}</h3>
+<div><h3>{title(f)}{" (OpenMage)" if f["project"] else ""}</h3>
 <p>{f["type"]}</p>
 <p class="meta"><span>{f["disclosure"]}</span>{bounty}</p>{research(f)}</div>
 </li>"""
@@ -134,7 +138,7 @@ def findings():
         links = "".join(f"<li>{a(*x)}</li>" for x in f["links"])
         rows += f"""<li class="row">
 {severity(f)}
-<article><h2>{f["name"]}</h2>
+<article><h2>{title(f)}</h2>
 <dl>{dl}</dl>
 {research(f)}<ul class="links">{links}</ul></article>
 </li>"""
